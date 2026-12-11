@@ -1,0 +1,33 @@
+name: Build desktop downloads
+on: { push: { tags: ['v*'] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest }
+          - { os: macos-latest }
+          - { os: ubuntu-22.04 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.os == 'ubuntu-22.04'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm i -g @tauri-apps/cli@2
+      - shell: bash
+        run: |
+          mkdir -p www && cp index.html sw.js manifest.webmanifest icon.svg www/
+          cd src-tauri && tauri icon ../icon.svg
+      - uses: tauri-apps/tauri-action@v0
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        with:
+          projectPath: src-tauri
+          tagName: v__VERSION__
+          releaseName: 'ومضة OS v__VERSION__'
+          releaseBody: 'نزّل النسخة المناسبة لجهازك: Windows (.msi / .exe)، Mac (.dmg)، Linux (.AppImage / .deb).'
+          releaseDraft: false

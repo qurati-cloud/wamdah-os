@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ومضة OS</title>
+<meta name="claude:search" content="ومضة OS is a web desktop operating system in Arabic with windows, a taskbar, a start menu and an ai command bar. People open built-in apps like files, notes, a calculator and an ai assistant, plus links to the Wamdah family of apps. It looks like a night-blue desktop with a warm flash of light. Also known as a web OS, browser desktop or cloud desktop.">
+<meta name="theme-color" content="#062a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, a real product
+   IDEA: a night desktop lit by one flash of light (ومضة)
+   PICTURE: the desktop itself, glowing streak across a deep sky
+   COLOUR and TYPE: deep teal-night #062a3a, warm flash #ffd166, coral #ff6f59; Readex Pro
+   LAYOUT: icons grid, floating windows, taskbar with ai bar in the centre */
+:root{color-scheme:dark;--night:#062a3a;--deep:#03161f;--flash:#ffd166;--coral:#ff6f59;--glass:rgba(8,32,44,.72);--line:rgba(255,255,255,.12);--ink:#eef6f8;--mute:#9fb8c0;--win:#f7f9fa;--wink:#0d2530}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:15px/1.5 "Readex Pro",system-ui,sans-serif;color:var(--ink);background:var(--deep)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--flash);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#desk{position:fixed;inset:0 0 60px 0;background:var(--wall);transition:background .4s}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#icons{position:absolute;inset:16px;display:grid;grid-template-columns:repeat(auto-fill,88px);grid-auto-rows:96px;gap:8px;align-content:start}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:0;background:none;border-radius:12px;text-align:center;font-size:13px;line-height:1.25}
+.ic:hover,.ic:focus-visible{background:rgba(255,255,255,.08)}
+.ic i,.si i,.tb i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;font-style:normal;font-weight:700;font-size:20px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.ic i svg,.si i svg,.tb i svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#credit{position:absolute;bottom:10px;inset-inline-start:16px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;text-decoration:none}
+#credit b{color:var(--flash);font-weight:700}
+</style>
+<div id="desk" aria-label="سطح المكتب">
+  <svg id="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="g1" cx="70%" cy="30%" r="60%"><stop offset="0" stop-color="#ffd166" stop-opacity=".22"/><stop offset=".5" stop-color="#ff6f59" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ffd166" stop-opacity="0"/><stop offset=".6" stop-color="#ffd166" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#g1)"/>
+    <path d="M-50 470 C 250 420, 520 300, 760 170" stroke="url(#g2)" stroke-width="2.5" fill="none" opacity=".85"/>
+    <path d="M-50 490 C 260 445, 540 330, 760 170" stroke="#ffd166" stroke-width="10" fill="none" opacity=".08"/>
+    <circle cx="760" cy="170" r="5" fill="#fff"/><circle cx="760" cy="170" r="26" fill="#ffd166" opacity=".18"/><circle cx="760" cy="170" r="70" fill="#ffd166" opacity=".06"/>
+    <g fill="#fff" opacity=".5"><circle cx="120" cy="80" r="1"/><circle cx="300" cy="140" r="1.2"/><circle cx="460" cy="60" r=".8"/><circle cx="880" cy="320" r="1"/><circle cx="640" cy="420" r=".9"/><circle cx="930" cy="90" r="1.3"/><circle cx="200" cy="300" r=".7"/><circle cx="560" cy="210" r=".8"/></g>
+  </svg>
+  <div id="icons"></div>
+  <a id="credit" href="https://wamdah.ca" target="_blank" rel="noopener"><b>ومضة</b> Developed by wamdah.ca</a>
+</div>
+
+<style>
+#bar{position:fixed;inset:auto 0 0 0;height:60px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:9000}
+#startb{height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--flash);color:#1c1300;font-weight:700;display:flex;align-items:center;gap:6px;flex:none}
+#cmd{flex:1;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+#cmd input{flex:1;border:0;background:none;outline:none;font-size:16px}
+#cmd span{color:var(--flash);font-weight:700;font-size:13px}
+#tasks{display:flex;gap:4px;overflow-x:auto;max-width:34vw}
+.tb{border:0;background:none;padding:4px;border-radius:10px;flex:none;position:relative}
+.tb i{width:36px;height:36px;font-size:15px;border-radius:10px}
+.tb i svg{width:18px;height:18px}
+.tb.on::after{content:"";position:absolute;bottom:0;inset-inline:14px;height:3px;border-radius:2px;background:var(--flash)}
+#clock{flex:none;font-size:13px;color:var(--mute);text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#tasks{max-width:22vw}#clock{display:none}#startb b{display:none}}
+</style>
+<nav id="bar">
+  <button id="startb" aria-label="قائمة ابدأ" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1c1300"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>ومضة</b></button>
+  <form id="cmd" role="search"><span>ai</span><input id="cmdi" placeholder="اطلب من ai: افتح مشغل، ملاحظة جديدة، 25*4…" autocomplete="off" aria-label="شريط أوامر ai"></form>
+  <div id="tasks"></div>
+  <div id="clock"></div>
+</nav>
+
+<style>
+#start{position:fixed;bottom:70px;inset-inline-start:10px;width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;padding:16px;border-radius:18px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:9001;display:none}
+#start.open{display:block}
+#start h2{margin:4px 0 12px;font-size:15px;color:var(--mute);font-weight:500}
+#sq{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);font-size:16px;margin-bottom:12px}
+#sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.si{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:8px 2px;border-radius:12px;font-size:12px;text-align:center}
+.si:hover,.si:focus-visible{background:rgba(255,255,255,.08)}
+</style>
+<div id="start" role="dialog" aria-label="قائمة ابدأ">
+  <input id="sq" placeholder="ابحث عن تطبيق" aria-label="ابحث عن تطبيق">
+  <h2>كل التطبيقات</h2>
+  <div id="sgrid"></div>
+</div>
+
+<style>
+.win{position:fixed;display:flex;flex-direction:column;background:var(--win);color:var(--wink);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2);overflow:hidden;min-width:300px;min-height:220px;resize:both;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.win.max{inset:0 0 60px 0!important;width:auto!important;height:auto!important;border-radius:0;resize:none}
+.win.min{display:none}
+.wt{display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 12px;background:#e9eef0;border-bottom:1px solid #d5dde0;cursor:grab;user-select:none;touch-action:none;flex:none}
+.wt b{flex:1;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt button{width:34px;height:30px;border:0;border-radius:8px;background:none;font-size:16px;color:#36505a}
+.wt button:hover{background:#d5dde0}.wt .x:hover{background:var(--coral);color:#fff}
+.wb{flex:1;overflow:auto;padding:16px}
+.wb.flush{padding:0}
+.btn{height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--night);color:#fff;font-weight:500}
+.btn.ghost{background:#e3eaed;color:var(--wink)}
+.btn.warm{background:var(--flash);color:#1c1300}
+.field{width:100%;height:42px;padding:0 12px;border:1px solid #cfd9dd;border-radius:10px;background:#fff;font-size:16px}
+.note{font-size:13px;color:#5a727b}
+@media(max-width:700px){.win{inset:0 0 60px 0!important;width:auto!important;height:auto!important;border-radius:0;resize:none}.wt{cursor:default}}
+</style>
+<div id="wins"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('wos.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wos.'+k,JSON.stringify(v))}catch(e){}}};
+const ico={
+ file:'<svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>',
+ note:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>',
+ calc:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+ ai:'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>',
+ set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+ doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
+ map:'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ dice:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>',
+ pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+ road:'<svg viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></svg>',
+ video:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10z"/></svg>',
+ globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'
+};
+const APPS=[
+ {id:'ai',name:'مساعد ai',ic:'ai',c:'#e0a100',w:460,h:560},
+ {id:'files',name:'الملفات',ic:'file',c:'#2a7f9e',w:560,h:420},
+ {id:'notes',name:'الملاحظات',ic:'note',c:'#3f8f5a',w:520,h:460},
+ {id:'mashghal',name:'مشغل',ic:'doc',c:'#2b5bd7',url:'https://mashghal-production-2b826c33.up.railway.app',d:'محرر مستندات متل Word، بالعربي والإنكليزي والفرنسي'},
+ {id:'darbna',name:'دربنا',ic:'map',c:'#0f8a7e',url:'https://darbna-web-production.up.railway.app/',d:'تطبيق دربنا'},
+ {id:'qurati',name:'قرعتي',ic:'dice',c:'#c2410c',url:'https://qurati.web.app/',d:'تطبيق القرعة'},
+ {id:'wujhati',name:'وجهتي',ic:'pin',c:'#7c3a9e',url:'https://wamdah.ca',d:'تطبيق وجهتي'},
+ {id:'narsum',name:'هيا نرسم',ic:'pen',c:'#0e7490',url:'https://narsum.wamdah.ca',d:'رسم هندسي بمساعدة ai للمهندسين'},
+ {id:'ween',name:'وين مقطوعة؟',ic:'road',c:'#d93025',url:'https://ween.wamdah.ca',d:'خريطة الطرقات المقطوعة بلبنان'},
+ {id:'meet',name:'Wamdah Meet',ic:'video',c:'#1d4ed8',url:'https://wamdah.ca/meet',d:'اجتماعات فيديو'},
+ {id:'mh',name:'محمد وحبيبة',ic:'heart',c:'#db2777',url:'https://play.google.com/store/apps/details?id=com.mhtarabah.app',d:'تطبيق أندرويد على Google Play'},
+ {id:'calc',name:'الحاسبة',ic:'calc',c:'#475569',w:300,h:420},
+ {id:'wamdah',name:'wamdah.ca',ic:'globe',c:'#b45309',url:'https://wamdah.ca',d:'كل تطبيقات ومضة'},
+ {id:'settings',name:'الإعدادات',ic:'set',c:'#334155',w:460,h:440}
+];
+const appById=id=>APPS.find(a=>a.id===id);
+const icon=a=>`<i style="background:${a.c}">${ico[a.ic]}</i>`;
+const WALLS={night:'linear-gradient(160deg,#0a3a4f 0%,#062a3a 45%,#03161f 100%)',dawn:'linear-gradient(160deg,#3b2a20 0%,#14303a 55%,#061a22 100%)',sea:'linear-gradient(160deg,#0b4a5c 0%,#07303f 50%,#021018 100%)',ink:'linear-gradient(160deg,#1b2226 0%,#0d1215 100%)'};
+const applyWall=()=>document.documentElement.style.setProperty('--wall',WALLS[store.get('wall','night')]||WALLS.night);
+applyWall();
+
+// desktop + start
+$('#icons').innerHTML=APPS.map(a=>`<button class="ic" data-open="${a.id}">${icon(a)}<span>${esc(a.name)}</span></button>`).join('');
+const renderStart=q=>{q=(q||'').trim();$('#sgrid').innerHTML=APPS.filter(a=>!q||a.name.includes(q)).map(a=>`<button class="si" data-open="${a.id}">${icon(a)}<span>${esc(a.name)}</span></button>`).join('')||'<p class="note" style="color:var(--mute)">ما في تطبيق بهالاسم</p>'};
+renderStart();
+const toggleStart=o=>{const s=$('#start');const v=o??!s.classList.contains('open');s.classList.toggle('open',v);$('#startb').setAttribute('aria-expanded',v);if(v){$('#sq').value='';renderStart();setTimeout(()=>$('#sq').focus(),30)}};
+$('#startb').onclick=e=>{e.stopPropagation();toggleStart()};
+$('#sq').oninput=e=>renderStart(e.target.value);
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openApp(o.dataset.open);toggleStart(false);return}if(!e.target.closest('#start'))toggleStart(false)});
+const tick=()=>{const d=new Date();$('#clock').innerHTML=d.toLocaleTimeString('ar-LB',{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('ar-LB',{day:'numeric',month:'short'})};tick();setInterval(tick,20000);
+
+// window manager
+let z=100,wins={},count=0;
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function openApp(id,arg){
+ const a=appById(id);if(!a)return;
+ if(wins[id]){const w=wins[id];w.el.classList.remove('min');focusWin(id);if(arg&&w.onArg)w.onArg(arg);return}
+ const el=document.createElement('section');el.className='win';el.setAttribute('aria-label',a.name);
+ const W=a.w||820,H=a.h||560,n=count++%6;
+ Object.assign(el.style,{width:Math.min(W,innerWidth-24)+'px',height:Math.min(H,innerHeight-90)+'px',top:Math.max(12,40+n*28)+'px',left:Math.max(12,(innerWidth-Math.min(W,innerWidth-24))/2+n*28-60)+'px'});
+ el.innerHTML=`<div class="wt"><b>${esc(a.name)}</b><button class="mn" aria-label="تصغير">–</button><button class="mx" aria-label="تكبير">▢</button><button class="x" aria-label="إغلاق">✕</button></div><div class="wb"></div>`;
+ $('#wins').appendChild(el);
+ const w=wins[id]={el,a};
+ el.addEventListener('pointerdown',()=>focusWin(id));
+ el.querySelector('.x').onclick=()=>closeWin(id);
+ el.querySelector('.mn').onclick=e=>{e.stopPropagation();el.classList.add('min');renderTasks()};
+ el.querySelector('.mx').onclick=()=>el.classList.toggle('max');
+ drag(el,el.querySelector('.wt'));
+ (RENDER[id]||webApp)(el.querySelector('.wb'),w,arg);
+ focusWin(id);
+}
+function focusWin(id){const w=wins[id];if(!w)return;w.el.style.zIndex=++z;Object.values(wins).forEach(o=>o.top=false);w.top=true;renderTasks()}
+function closeWin(id){const w=wins[id];if(!w)return;w.onClose&&w.onClose();w.el.remove();delete wins[id];renderTasks()}
+function renderTasks(){$('#tasks').innerHTML=Object.keys(wins).map(id=>{const a=appById(id);return`<button class="tb ${wins[id].top&&!wins[id].el.classList.contains('min')?'on':''}" data-task="${id}" aria-label="${esc(a.name)}">${icon(a)}</button>`}).join('')}
+$('#tasks').onclick=e=>{const b=e.target.closest('[data-task]');if(!b)return;const w=wins[b.dataset.task];if(w.el.classList.contains('min')||!w.top){w.el.classList.remove('min');focusWin(b.dataset.task)}else{w.el.classList.add('min');w.top=false;renderTasks()}};
+function drag(el,h){let sx,sy,ox,oy;h.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<=700||el.classList.contains('max'))return;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;h.setPointerCapture(e.pointerId);h.onpointermove=m=>{el.style.left=Math.min(innerWidth-80,Math.max(-el.offsetWidth+80,ox+m.clientX-sx))+'px';el.style.top=Math.min(innerHeight-120,Math.max(0,oy+m.clientY-sy))+'px'}});h.addEventListener('pointerup',()=>h.onpointermove=null);h.addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('max')})}
+
+// web apps
+function webApp(b,w){const a=w.a;
+ if(framed){b.innerHTML=`<div style="display:grid;place-items:center;height:100%;text-align:center;gap:14px;padding:20px"><div>${icon(a).replace('<i ','<i style="width:72px;height:72px;margin:auto;border-radius:20px" data-x ')}</div><h3 style="margin:0;font-size:22px">${esc(a.name)}</h3><p style="margin:0;max-width:340px">${esc(a.d||'')}</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="${esc(a.url)}" target="_blank" rel="noopener">افتح ${esc(a.name)}</a><p class="note">بنسخة ومضة OS على موقعها الخاص، التطبيق بيفتح جوّا الشباك مباشرة.</p></div>`;return}
+ b.classList.add('flush');b.innerHTML=`<div style="display:flex;flex-direction:column;height:100%"><div style="display:flex;gap:8px;align-items:center;padding:6px 10px;background:#f0f4f5;border-bottom:1px solid #dde5e8;font-size:13px"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left">${esc(a.url)}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">فتح بشباك جديد</a></div><iframe src="${esc(a.url)}" style="flex:1;border:0;width:100%" allow="clipboard-write; fullscreen; geolocation; camera; microphone" title="${esc(a.name)}"></iframe></div>`}
+
+// file system
+const FS={all:()=>store.get('fs',[{id:'welcome',name:'أهلا بومضة OS.txt',content:'هيدا أول ملف بنظامك.\nجرّب تكتب بشريط ai تحت: "افتح مشغل" أو "ملاحظة جديدة اشتري خبز".',t:Date.now()}]),save(l){store.set('fs',l)},put(f){const l=FS.all();const i=l.findIndex(x=>x.id===f.id);f.t=Date.now();i<0?l.unshift(f):l[i]=f;FS.save(l);refresh('files')},del(id){FS.save(FS.all().filter(f=>f.id!==id));refresh('files')}};
+const refresh=id=>wins[id]&&wins[id].render&&wins[id].render();
+const RENDER={};
+RENDER.files=(b,w)=>{w.render=()=>{const l=FS.all();b.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn" data-new>ملف جديد</button><input class="field" style="flex:1;min-width:140px" placeholder="ابحث بالملفات" data-q></div><div data-list></div>`;const list=q=>{b.querySelector('[data-list]').innerHTML=l.filter(f=>!q||f.name.includes(q)||f.content.includes(q)).map(f=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:1px solid #e1e8eb;margin-bottom:6px"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}<br><small class="note">${new Date(f.t).toLocaleString('ar-LB')}</small></span><button class="btn ghost" data-o="${esc(f.id)}">فتح</button><button class="btn ghost" data-d="${esc(f.id)}" aria-label="حذف">حذف</button></div>`).join('')||'<p class="note">ما في ملفات بعد.</p>'};list();b.querySelector('[data-q]').oninput=e=>list(e.target.value.trim());b.onclick=e=>{const t=e.target;if(t.dataset.new!==undefined)openApp('notes',{id:'f'+Date.now(),name:'ملف جديد.txt',content:''});if(t.dataset.o)openApp('notes',FS.all().find(f=>f.id===t.dataset.o));if(t.dataset.d){if(t.dataset.sure){FS.del(t.dataset.d)}else{t.dataset.sure=1;t.textContent='متأكد؟'}}}};w.render()};
+RENDER.notes=(b,w,arg)=>{let f=arg||FS.all()[0]||{id:'f'+Date.now(),name:'ملف جديد.txt',content:''};b.classList.add('flush');
+ const show=()=>{b.innerHTML=`<div style="display:flex;flex-direction:column;height:100%"><div style="display:flex;gap:8px;padding:10px;border-bottom:1px solid #e1e8eb;flex-wrap:wrap"><input class="field" style="flex:1;min-width:140px" data-n aria-label="اسم الملف"><button class="btn" data-s>حفظ</button><button class="btn warm" data-ai>لخّص بـ ai</button></div><textarea data-c style="flex:1;border:0;padding:16px;resize:none;outline:none;font-size:16px;line-height:1.8;background:#fff" aria-label="النص"></textarea><div class="note" data-st style="padding:6px 12px">محفوظ تلقائياً على هالجهاز</div></div>`;b.querySelector('[data-n]').value=f.name;b.querySelector('[data-c]').value=f.content;
+ const sv=()=>{f.name=b.querySelector('[data-n]').value||'بدون اسم.txt';f.content=b.querySelector('[data-c]').value;FS.put(f);b.querySelector('[data-st]').textContent='انحفظ '+new Date().toLocaleTimeString('ar-LB')};
+ let tm;b.querySelector('[data-c]').oninput=()=>{clearTimeout(tm);tm=setTimeout(sv,700)};b.querySelector('[data-s]').onclick=sv;
+ b.querySelector('[data-ai]').onclick=()=>{sv();openApp('ai',{ask:'لخّصلي هالنص باختصار:\n'+f.content.slice(0,4000)})}};
+ show();w.onArg=a=>{f=a;show()}};
+RENDER.calc=(b)=>{b.innerHTML=`<input class="field" data-e style="height:56px;font-size:24px;direction:ltr;text-align:right;margin-bottom:10px" aria-label="العملية"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C','(',')','%'].map(k=>`<button class="btn ${/[0-9.]/.test(k)?'ghost':''}" style="height:52px;font-size:18px" data-k="${k}">${k}</button>`).join('')}</div>`;const e=b.querySelector('[data-e]');b.onclick=ev=>{const k=ev.target.dataset.k;if(!k)return;if(k==='C')e.value='';else if(k==='='){const r=calc(e.value);e.value=r??'خطأ'}else e.value+=k};e.onkeydown=ev=>{if(ev.key==='Enter'){const r=calc(e.value);e.value=r??'خطأ'}}};
+function calc(s){s=String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/×/g,'*').replace(/÷/g,'/');if(!/^[\d\s+\-*/().%]+$/.test(s)||!/\d/.test(s))return null;try{const r=Function('"use strict";return('+s+')')();return Number.isFinite(r)?+r.toFixed(10):null}catch(e){return null}}
+RENDER.settings=(b)=>{const cur=store.get('wall','night');b.innerHTML=`<h3 style="margin:0 0 10px">خلفية سطح المكتب</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px">${Object.keys(WALLS).map(k=>`<button data-w="${k}" aria-label="${k}" style="height:64px;border-radius:12px;border:3px solid ${k===cur?'var(--flash)':'transparent'};background:${WALLS[k]}"></button>`).join('')}</div><h3 style="margin:0 0 6px">ai على الجهاز</h3><p class="note" style="margin:0 0 20px">ومضة OS بيشغّل موديل ai مجاني جوّا المتصفح نفسه، بلا سيرفر وبلا كلفة. بتشغّله من شباك "مساعد ai". بيحتاج متصفح فيه WebGPU (Chrome أو Edge حديث).</p><h3 style="margin:0 0 6px">بيانات الجهاز</h3><p class="note" style="margin:0 0 10px">ملفاتك محفوظة على هالجهاز بس.</p><button class="btn ghost" data-reset>امسح كل الملفات</button><p class="note" style="margin-top:24px">ومضة OS · نسخة 0.1 · Developed by wamdah.ca</p>`;b.onclick=e=>{const t=e.target;if(t.dataset.w){store.set('wall',t.dataset.w);applyWall();RENDER.settings(b)}if(t.dataset.reset!==undefined){if(t.dataset.sure){store.set('fs',[]);refresh('files');t.textContent='انمسحوا'}else{t.dataset.sure=1;t.textContent='متأكد؟ كبوس كمان مرة'}}}};
+
+// ai: local commands always, full model in-browser when loaded
+let engine=null,loading=false;const chat=store.get('chat',[]);
+const MODEL='Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+function command(q){const t=q.trim();if(!t)return null;
+ const m=calc(t);if(m!==null)return{say:`${t} = ${m}`};
+ const open=t.match(/^(افتح|شغل|شغّل|فتاح|open)\s+(.+)$/i);
+ if(open){const n=open[2].replace(/^ال/,'').trim();const a=APPS.find(x=>x.name.includes(n)||n.includes(x.name.replace(/^ال/,''))||x.id===n.toLowerCase());if(a){openApp(a.id);return{say:`فتحتلك ${a.name}.`}}return{say:`ما لقيت تطبيق اسمه "${n}".`}}
+ const note=t.match(/^(ملاحظة جديدة|ملاحظة|سجّل|سجل|اكتب)\s*[:،]?\s*(.*)$/);
+ if(note){const f={id:'f'+Date.now(),name:(note[2].split(/\s+/).slice(0,4).join(' ')||'ملاحظة')+'.txt',content:note[2]};FS.put(f);openApp('notes',f);return{say:'عملت ملاحظة جديدة وفتحتها.'}}
+ const find=t.match(/^(ابحث|دور|دوّر|فتش)\s+(عن\s+)?(.+)$/);
+ if(find){const r=FS.all().filter(f=>f.name.includes(find[3])||f.content.includes(find[3]));if(r.length){openApp('files');return{say:`لقيت ${r.length} ملف: `+r.slice(0,5).map(f=>f.name).join('، ')}}return{say:'ما لقيت شي بالملفات.'}}
+ if(/^(خلفية|غير الخلفية|غيّر الخلفية)/.test(t)){const k=Object.keys(WALLS);const n=k[(k.indexOf(store.get('wall','night'))+1)%k.length];store.set('wall',n);applyWall();return{say:'غيّرتلك الخلفية.'}}
+ if(/^(الساعة|الوقت|قديش الساعة|التاريخ)/.test(t))return{say:new Date().toLocaleString('ar-LB',{dateStyle:'full',timeStyle:'short'})};
+ if(/^(سكر|سكّر|اغلق|أغلق)\s+(كل|الكل)/.test(t)){Object.keys(wins).filter(i=>i!=='ai').forEach(closeWin);return{say:'سكّرت كل الشبابيك.'}}
+ return null}
+RENDER.ai=(b,w,arg)=>{b.classList.add('flush');
+ b.innerHTML=`<div style="display:flex;flex-direction:column;height:100%"><div data-st style="padding:10px 14px;background:#fff6dc;border-bottom:1px solid #f1e2b0;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div><div data-log style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px"></div><form data-f style="display:flex;gap:8px;padding:10px;border-top:1px solid #e1e8eb"><input class="field" data-i placeholder="اكتب طلبك…" aria-label="رسالة لـ ai"><button class="btn warm">إرسال</button></form></div>`;
+ const log=b.querySelector('[data-log]'),st=b.querySelector('[data-st]');
+ const status=()=>{if(engine)st.innerHTML='<b>ai جاهز</b> · بيشتغل على جهازك، مجاني وبلا إنترنت';else if(loading)st.innerHTML='<span data-p>Loading…</span>';else st.innerHTML=`<span style="flex:1">الأوامر السريعة شغّالة. للمحادثة الكاملة شغّل ai على جهازك (تنزيل مرة وحدة تقريباً 1GB).</span><button class="btn" data-load style="height:34px">شغّل ai</button>`};
+ const draw=()=>{log.innerHTML=chat.slice(-40).map(m=>`<div style="max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;${m.r==='u'?'align-self:flex-start;background:var(--night);color:#fff':'align-self:flex-end;background:#eef3f5'}">${esc(m.t)}</div>`).join('')||'<p class="note">جرّب: افتح مشغل · ملاحظة جديدة اشتري خبز · ابحث عن خبز · 15*12 · غيّر الخلفية · سكّر الكل</p>';log.scrollTop=log.scrollHeight};
+ const push=(r,t)=>{chat.push({r,t});store.set('chat',chat.slice(-60));draw()};
+ async function ask(q){push('u',q);const c=command(q);if(c){push('a',c.say);return}
+  if(!engine){push('a',framed?'المحادثة الكاملة بتشتغل بنسخة ومضة OS على موقعها. هون بتقدر تستعمل الأوامر السريعة.':'لهالطلب بدك تشغّل ai على جهازك أول، من الزر فوق.');return}
+  push('a','Loading…');try{const msgs=[{role:'system',content:'أنت مساعد ai داخل نظام ومضة OS. جاوب بالعربي وباختصار. لا تستعمل عبارة "ذكاء اصطناعي" بل قل ai.'},...chat.slice(-10,-1).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}))];const r=await engine.chat.completions.create({messages:msgs,temperature:.5,max_tokens:500});chat[chat.length-1].t=r.choices[0].message.content.replace(/ذكاء اصطناعي/g,'ai');store.set('chat',chat.slice(-60));draw()}catch(e){chat[chat.length-1].t='صار خطأ: '+e.message;draw()}}
+ async function load(){if(framed){st.innerHTML='تشغيل ai على الجهاز بيصير بنسخة ومضة OS على موقعها (wamdah.ca). هون الأوامر السريعة بس.';return}
+  if(!navigator.gpu){st.innerHTML='متصفحك ما فيه WebGPU. جرّب Chrome أو Edge حديث على كومبيوتر.';return}
+  loading=true;status();try{let lib;try{lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm')}catch(e){lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/+esm')}
+  engine=await lib.CreateMLCEngine(MODEL,{initProgressCallback:p=>{const s=st.querySelector('[data-p]');if(s)s.textContent='Loading… '+Math.round((p.progress||0)*100)+'%'}})}catch(e){st.textContent='ما قدرت شغّل ai: '+e.message}loading=false;status()}
+ st.onclick=e=>{if(e.target.dataset.load!==undefined)load()};
+ b.querySelector('[data-f]').onsubmit=e=>{e.preventDefault();const i=b.querySelector('[data-i]');const v=i.value.trim();if(v){i.value='';ask(v)}};
+ status();draw();w.onArg=a=>a.ask&&ask(a.ask);if(arg&&arg.ask)ask(arg.ask)};
+
+// command bar
+$('#cmd').onsubmit=e=>{e.preventDefault();const v=$('#cmdi').value.trim();if(!v)return;$('#cmdi').value='';const c=command(v);if(c){flash(c.say)}else openApp('ai',{ask:v})};
+let ft;function flash(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:9002;max-width:90vw';document.body.appendChild(el)}el.textContent=t;el.style.display='block';clearTimeout(ft);ft=setTimeout(()=>el.style.display='none',2600)}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmdi').focus()}if(e.key==='Escape')toggleStart(false)});
+if(!store.get('seen',false)){store.set('seen',true);setTimeout(()=>openApp('ai'),300)}
+if('serviceWorker' in navigator&&!framed)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
